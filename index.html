@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayane Carla · Catálogo</title>
+<link rel="icon" href="assets/logo/monograma-dourado.png">
+<meta name="description" content="Catálogo de perfurações humanizadas e estética avançada — Jayane Carla, Olinda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ IDENTIDADE VISUAL ============ */
+:root{
+  --branco:#FFFFFF;      /* Leveza */
+  --off:#F3ECE2;         /* Acolhimento */
+  --rose:#F4DDD7;        /* Delicadeza */
+  --dourado:#A9772F;     /* Sofisticação */
+  --bronze:#8C5E2A;      /* Confiança */
+  --tinta:#3E2B1A;       /* texto principal (bronze profundo) */
+  --tinta-2:#6E5640;     /* texto secundário */
+  --linha:rgba(140,94,42,.18);
+  --serif:'Cormorant Garamond', 'Baskerville', Georgia, serif;
+  --sans:'Jost', 'Futura', 'Avenir Next', system-ui, sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --raio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--off);color:var(--tinta);font-family:var(--sans);font-weight:300;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--rose);color:var(--bronze)}
+
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--dourado);font-weight:400}
+.titulo{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1;color:var(--bronze);letter-spacing:-.01em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{position:relative}
+.secao{padding:clamp(80px,11vw,140px) 0}
+.cab{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,60px)}
+.cab .eyebrow{margin-bottom:16px;display:block}
+.cab p{max-width:420px;color:var(--tinta-2);font-size:15px}
+
+/* revelar ao rolar */
+.rv{transform:translateY(22px);transition:transform 1.1s var(--ease)}
+.rv.in{transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ============ BOTÕES ============ */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 30px;border-radius:999px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),border-color .5s var(--ease),transform .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease)}
+.btn:hover::before{transform:none}
+.btn .seta{transition:transform .5s var(--ease)}
+.btn:hover .seta{transform:translateX(5px)}
+.btn-ouro{background:var(--dourado);color:#fff}
+.btn-ouro::before{background:var(--bronze)}
+.btn-vidro{border:1px solid rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-vidro::before{background:#fff}
+.btn-vidro:hover{color:var(--bronze)}
+.btn-linha{border:1px solid var(--dourado);color:var(--bronze)}
+.btn-linha::before{background:var(--dourado)}
+.btn-linha:hover{color:#fff}
+
+/* ============ TOPO ============ */
+.topo{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .5s,box-shadow .5s,padding .5s;padding:22px 0}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topo.solido{background:rgba(243,236,226,.82);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 var(--linha);padding:12px 0}
+.marca{display:flex;align-items:center;gap:12px;color:#fff;transition:color .5s}
+.topo.solido .marca{color:var(--bronze)}
+.marca .mono{position:relative;display:block;height:40px;width:24px}
+.marca .mono img{position:absolute;inset:0;height:100%;width:auto;transition:opacity .5s}
+.marca .m-d{opacity:0}
+.topo.solido .marca .m-d{opacity:1}.topo.solido .marca .m-b{opacity:0}
+.marca b{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.24em;white-space:nowrap}
+.menu{display:flex;gap:30px;list-style:none}
+.menu a{position:relative;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.85);transition:color .4s;padding:6px 0}
+.topo.solido .menu a{color:var(--tinta-2)}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--dourado);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.menu a:hover::after,.menu a.ativo::after{transform:scaleX(1);transform-origin:left}
+.menu a:hover,.menu a.ativo{color:#fff}
+.topo.solido .menu a:hover,.topo.solido .menu a.ativo{color:var(--bronze)}
+.topo .btn{padding:11px 22px}
+.topo:not(.solido) .btn-ouro{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.hamb{display:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.5);color:#fff;place-items:center}
+.topo.solido .hamb{border-color:var(--linha);color:var(--bronze)}
+.hamb span,.hamb span::before,.hamb span::after{display:block;width:16px;height:1px;background:currentColor;position:relative;transition:.4s}
+.hamb span::before,.hamb span::after{content:"";position:absolute;left:0}
+.hamb span::before{top:-5px}.hamb span::after{top:5px}
+
+/* ============ CAPA ============ */
+.capa{min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:#4a3826;color:#fff;isolation:isolate}
+.capa-fundo{position:absolute;inset:-60px;z-index:-3;background:url(assets/fotos/jayane-1.jpg) center 30%/cover;filter:blur(38px) brightness(.78) saturate(.9);transform:scale(1.15)}
+.capa-foto{position:absolute;right:0;top:0;bottom:0;width:min(62%,920px);z-index:-2;
+  background:url(assets/fotos/jayane-1.jpg) center 22%/cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%);mask-image:linear-gradient(90deg,transparent 0%,#000 34%);
+  transform:scale(1.06);animation:respira 18s ease-in-out infinite alternate}
+@keyframes respira{to{transform:scale(1)}}
+.capa::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(74,52,30,.72) 0%,rgba(110,82,52,.42) 42%,rgba(0,0,0,0) 70%),
+  linear-gradient(0deg,rgba(50,34,18,.55) 0%,rgba(0,0,0,0) 30%)}
+.capa-nome{position:absolute;left:-1vw;top:50%;transform:translateY(-46%);z-index:-1;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(150px,27vw,430px);line-height:.8;color:rgba(255,255,255,.16);letter-spacing:-.02em;white-space:nowrap;pointer-events:none;user-select:none}
+.capa-meio{flex:1;display:flex;align-items:center;padding:120px 0 40px}
+.vidro{position:relative;width:min(400px,100%);padding:44px 40px 38px;border-radius:26px;text-align:center;
+  background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 30px 80px -30px rgba(30,18,6,.55), inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.vidro::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);transition:left 1.2s var(--ease)}
+.vidro:hover{transform:translateY(-6px);box-shadow:0 40px 90px -30px rgba(30,18,6,.65), inset 0 1px 0 rgba(255,255,255,.45)}
+.vidro:hover::before{left:130%}
+.vidro h1{margin:0}
+.logo-capa{width:min(270px,82%);height:auto;margin:0 auto;filter:drop-shadow(0 2px 12px rgba(40,25,10,.25))}
+.vidro h1{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:.2em;line-height:1.1}
+.estrela{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px auto 8px;width:86%}
+.estrela::before,.estrela::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.55)}
+.estrela i{width:7px;height:7px;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.vidro small{display:block;font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
+.vidro .sep{width:46%;height:1px;background:rgba(255,255,255,.4);margin:28px auto 22px}
+.vidro em{font-family:var(--serif);font-size:34px;font-weight:400}
+.vidro .ano{display:block;font-size:10px;letter-spacing:.4em;margin-top:8px;opacity:.8}
+.vidro .acoes{margin-top:28px}
+.capa-base{border-top:1px solid rgba(255,255,255,.18);padding:22px 0 26px}
+.capa-base .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase}
+.capa-base .esq{display:flex;align-items:center;gap:18px}
+.capa-base .esq .mono{width:auto;height:30px}
+.capa-base .barra{width:1px;height:16px;background:rgba(255,255,255,.45)}
+.rolar{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);width:1px;height:54px;background:rgba(255,255,255,.25);overflow:hidden}
+.rolar::after{content:"";position:absolute;inset:0;background:#fff;animation:desce 2.2s var(--ease) infinite}
+@keyframes desce{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+.capa .in-a{opacity:0;transform:translateY(24px);animation:entra 1.2s var(--ease) forwards}
+@keyframes entra{to{opacity:1;transform:none}}
+
+/* ============ SOBRE ============ */
+.sobre{background:var(--branco)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,7vw,100px);align-items:center}
+.arco{position:relative;aspect-ratio:3/4;max-width:470px}
+.arco .principal{position:absolute;inset:0;border-radius:999px 999px 22px 22px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(140,94,42,.45)}
+.arco .principal img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform 1.4s var(--ease)}
+.arco:hover .principal img{transform:scale(1.05)}
+.arco::before{content:"";position:absolute;inset:-16px 16px 16px -16px;border:1px solid var(--dourado);border-radius:999px 999px 22px 22px;opacity:.55;transition:inset .9s var(--ease)}
+.arco:hover::before{inset:-22px 22px 22px -22px}
+.arco .mini{position:absolute;right:-34px;bottom:-30px;width:42%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--branco);box-shadow:0 24px 50px -20px rgba(62,43,26,.4);transition:transform .9s var(--ease)}
+.arco .mini img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.arco:hover .mini{transform:translate(8px,8px) rotate(-3deg)}
+.sobre-txt .eyebrow{display:block;margin-bottom:18px}
+.sobre-txt .titulo{margin-bottom:30px}
+.sobre-txt p{color:var(--tinta-2);font-size:16px;margin-bottom:16px;max-width:520px}
+.sobre-txt p strong{color:var(--bronze);font-weight:400}
+.pilares{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.pilar{padding:22px 22px 20px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--off);transition:background .5s var(--ease),transform .5s var(--ease),border-color .5s}
+.pilar svg{width:26px;height:26px;color:var(--dourado);margin-bottom:12px;transition:transform .6s var(--ease)}
+.pilar h4{font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px;color:var(--bronze);line-height:1.15;margin-bottom:4px}
+.pilar span{font-size:13px;color:var(--tinta-2)}
+.pilar:hover{background:var(--rose);transform:translateY(-4px);border-color:transparent}
+.pilar:hover svg{transform:rotate(-8deg) scale(1.12)}
+
+/* ============ PERFURAÇÕES ============ */
+.perf{background:var(--off)}
+.ferramentas{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.filtros{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--branco);border:1px solid var(--linha);position:relative}
+.filtros button{position:relative;z-index:1;padding:10px 20px;border-radius:999px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--tinta-2);transition:color .4s}
+.filtros button.on{color:#fff}
+.filtros .pilula{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:999px;background:var(--dourado);transition:left .5s var(--ease),width .5s var(--ease)}
+.filtros button sup{font-size:9px;letter-spacing:0;margin-left:4px;opacity:.7}
+.busca{display:flex;align-items:center;gap:10px;padding:0 18px;height:46px;border-radius:999px;border:1px solid var(--linha);background:var(--branco);min-width:260px;transition:border-color .4s,box-shadow .4s}
+.busca:focus-within{border-color:var(--dourado);box-shadow:0 0 0 4px rgba(169,119,47,.12)}
+.busca svg{width:16px;height:16px;color:var(--dourado);flex:none}
+.busca input{border:0;outline:0;background:none;font:inherit;font-size:14px;color:var(--tinta);width:100%}
+.busca input::placeholder{color:#a8927a}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{position:relative;border-radius:var(--raio);overflow:hidden;background:var(--branco);cursor:pointer;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 1px 0 var(--linha)}
+.card.oculto{display:none}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(140,94,42,.5)}
+.card .foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--rose)}
+.card .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .8s}
+.card:hover .foto img{transform:scale(1.08)}
+.card .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(62,43,26,.82) 0%,rgba(62,43,26,.25) 45%,rgba(62,43,26,0) 70%);opacity:0;transition:opacity .6s var(--ease)}
+.card:hover .foto::after{opacity:1}
+.card .inclui{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff;font-size:13px;line-height:1.5;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.card:hover .inclui{opacity:1;transform:none}
+.card .inclui u{text-decoration:none;display:inline-block;margin-top:10px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
+.card .tag{position:absolute;top:14px;left:14px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze)}
+.card .add{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);display:grid;place-items:center;color:var(--bronze);transition:transform .5s var(--ease),background .4s,color .4s}
+.card .add svg{width:16px;height:16px;transition:transform .5s var(--ease)}
+.card .add:hover{transform:scale(1.1);background:var(--dourado);color:#fff}
+.card.selecionado .add{background:var(--dourado);color:#fff}
+.card.selecionado .add svg{transform:rotate(45deg)}
+.card .info{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--linha)}
+.card h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:23px;line-height:1.1;color:var(--tinta)}
+.card .preco{text-align:right;white-space:nowrap}
+.card .preco b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--dourado)}
+.card .preco small{display:block;font-size:10px;letter-spacing:.14em;color:var(--tinta-2);text-transform:uppercase}
+.card.sensivel .foto img{filter:blur(18px) saturate(.6)}
+.card.sensivel:hover .foto img,.card.sensivel.revelado .foto img{filter:none}
+.card.sensivel .foto .aviso{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#fff;font-size:10px;letter-spacing:.3em;text-transform:uppercase;transition:opacity .5s}
+.card.sensivel:hover .foto .aviso{opacity:0}
+.vazio{display:none;text-align:center;padding:60px 0;color:var(--tinta-2);font-family:var(--serif);font-style:italic;font-size:24px}
+
+/* ============ INSPIRAÇÕES ============ */
+.insp{background:var(--branco)}
+.mosaico{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mosaico figure{position:relative;border-radius:var(--raio);overflow:hidden;aspect-ratio:1;cursor:zoom-in;background:var(--rose)}
+.mosaico figure:nth-child(2){grid-row:span 2;aspect-ratio:auto}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease),filter 1s}
+.mosaico figure:hover img{transform:scale(1.07)}
+.mosaico figure::before{content:"";position:absolute;inset:14px;z-index:2;border:1px solid rgba(255,255,255,.75);border-radius:calc(var(--raio) - 6px);opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.mosaico figure:hover::before{opacity:1;transform:none}
+.mosaico figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:60px 28px 26px;background:linear-gradient(0deg,rgba(62,43,26,.75),transparent);color:#fff;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.1;transform:translateY(100%);transition:transform .7s var(--ease)}
+.mosaico figcaption small{display:block;font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.mosaico figure:hover figcaption{transform:none}
+
+/* ============ COMBOS ============ */
+.combos{background:var(--rose)}
+.combo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.combo{position:relative;background:var(--branco);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.combo::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--dourado);opacity:0;transition:opacity .5s;pointer-events:none}
+.combo:hover{transform:translateY(-10px);box-shadow:0 40px 70px -35px rgba(140,94,42,.55)}
+.combo:hover::after{opacity:1}
+.combo .img{aspect-ratio:16/11;overflow:hidden}
+.combo .img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.combo:hover .img img{transform:scale(1.07)}
+.combo .corpo{padding:28px 28px 30px;flex:1;display:flex;flex-direction:column}
+.combo .num{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--bronze)}
+.combo .desc{font-size:14px;color:var(--tinta-2);margin:8px 0 22px}
+.combo .valores{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.combo .de{font-size:14px;color:#a8927a;text-decoration:line-through}
+.combo .por{font-family:var(--serif);font-size:42px;font-weight:500;color:var(--dourado);line-height:1}
+.combo .econ{position:absolute;top:16px;right:16px;padding:7px 14px;border-radius:999px;background:var(--bronze);color:#fff;font-size:10px;letter-spacing:.22em;text-transform:uppercase;transition:transform .5s var(--ease)}
+.combo:hover .econ{transform:rotate(-4deg) scale(1.06)}
+.combo .obs{font-size:12.5px;color:var(--tinta-2);margin-top:18px;padding-top:16px;border-top:1px solid var(--linha)}
+.combo .btn{margin-top:22px;align-self:flex-start}
+.nota{margin-top:30px;text-align:center;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--bronze)}
+
+/* ============ LASER ============ */
+.laser{background:var(--tinta);color:var(--off);overflow:hidden}
+.laser-grid{display:grid;grid-template-columns:1.1fr 1fr;min-height:620px}
+.laser .foto{position:relative;overflow:hidden}
+.laser .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.laser:hover .foto img{transform:scale(1.05)}
+.laser .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--tinta))}
+.laser .txt{padding:clamp(60px,8vw,110px) clamp(24px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
+.laser .titulo{color:var(--off);margin:18px 0 28px}
+.laser .titulo span{color:#d9b47c}
+.laser p{color:rgba(243,236,226,.78);font-size:15.5px;max-width:480px}
+.etapas{list-style:none;margin-top:32px;display:grid;gap:2px}
+.etapas li{display:flex;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(243,236,226,.12);font-size:14px;color:rgba(243,236,226,.85);transition:padding .5s var(--ease),color .4s}
+.etapas li i{font-style:normal;font-family:var(--serif);font-size:16px;color:#d9b47c;width:26px}
+.etapas li:hover{padding-left:12px;color:#fff}
+.selo{display:inline-flex;align-self:flex-start;margin-bottom:6px;padding:8px 16px;border-radius:999px;border:1px solid rgba(217,180,124,.5);color:#d9b47c;font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+
+/* ============ GRANULOMA ============ */
+.gran{background:var(--off)}
+.gran-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,6vw,80px);align-items:start}
+.passos{list-style:none;display:grid;gap:12px;counter-reset:p}
+.passo{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;padding:20px 22px;border-radius:var(--raio);background:var(--branco);border:1px solid transparent;transition:border-color .5s,transform .5s var(--ease),background .5s}
+.passo:hover{border-color:var(--dourado);transform:translateX(6px)}
+.passo .n{font-family:var(--serif);font-style:italic;font-size:38px;line-height:1;color:var(--dourado);transition:transform .5s var(--ease)}
+.passo:hover .n{transform:scale(1.15)}
+.passo h4{font-family:var(--serif);font-weight:500;font-size:21px;color:var(--bronze);line-height:1.2}
+.passo p{font-size:14px;color:var(--tinta-2);margin-top:4px}
+.destaque{margin-top:18px;padding:18px 22px;border-radius:var(--raio);background:var(--rose);color:var(--bronze);font-family:var(--serif);font-style:italic;font-size:19px;text-align:center}
+.casos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:sticky;top:100px}
+.casos-tit{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
+.casos-tit h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;color:var(--bronze)}
+.casos-tit span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--tinta-2)}
+.ba{--pos:50%;position:relative;aspect-ratio:9/16;border-radius:var(--raio);overflow:hidden;cursor:ew-resize;user-select:none;touch-action:pan-y;box-shadow:0 20px 40px -24px rgba(62,43,26,.5)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .depois{clip-path:inset(0 0 0 var(--pos))}
+.ba .linha{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba .linha::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9772F' stroke-width='1.6'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ba .rot{position:absolute;bottom:12px;z-index:2;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.85);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);pointer-events:none}
+.ba .rot.a{left:10px}.ba .rot.d{right:10px}
+
+/* ============ PAGAMENTO + AGENDAMENTO ============ */
+.pag{background:var(--branco)}
+.pag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.forma{padding:36px 32px;border-radius:24px;border:1px solid var(--linha);background:var(--off);transition:background .6s var(--ease),transform .6s var(--ease),color .5s}
+.forma .ico{width:62px;height:62px;border-radius:50%;border:1px solid var(--dourado);display:grid;place-items:center;color:var(--dourado);margin-bottom:24px;transition:background .5s,color .5s,transform .6s var(--ease)}
+.forma .ico svg{width:26px;height:26px}
+.forma h4{font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;line-height:1.05;color:var(--bronze);transition:color .5s}
+.forma p{font-size:14px;color:var(--tinta-2);margin-top:10px;transition:color .5s}
+.bandeiras{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.bandeiras span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--linha);color:var(--tinta-2);transition:border-color .5s,color .5s}
+.forma:hover{background:var(--bronze);transform:translateY(-8px)}
+.forma:hover h4{color:#fff}.forma:hover p{color:rgba(255,255,255,.8)}
+.forma:hover .ico{background:#fff;color:var(--bronze);border-color:#fff;transform:rotate(-10deg)}
+.forma:hover .bandeiras span{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.85)}
+
+.cta{position:relative;overflow:hidden;background:#4a3826;color:#fff;isolation:isolate}
+.cta .bg{position:absolute;top:0;bottom:0;right:0;width:58%;z-index:-2;background:url(assets/fotos/jayane-3.jpg) center 22%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);transform:scale(1.04);transition:transform 2s var(--ease)}
+.cta:hover .bg{transform:scale(1)}
+.cta{background:radial-gradient(120% 90% at 20% 30%,#6b5139,#3e2b1a)}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(62,43,26,.5) 0%,rgba(62,43,26,0) 60%)}
+.cta .wrap{min-height:640px;display:flex;flex-direction:column;justify-content:center;padding:100px 0}
+.cta .titulo{color:#fff;font-size:clamp(46px,7vw,92px);max-width:640px;margin:18px 0 22px}
+.cta .eyebrow{color:#e5c597}
+.cta p{max-width:440px;color:rgba(255,255,255,.82);margin-bottom:36px}
+.cta .acoes{display:flex;gap:14px;flex-wrap:wrap}
+.rodape{background:var(--tinta);color:rgba(243,236,226,.7);padding:34px 0;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase}
+.rodape .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.rodape .marca{color:var(--off)}
+
+/* ============ NAVEGAÇÃO LATERAL ============ */
+.pontos{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;list-style:none}
+.pontos a{position:relative;display:block;width:9px;height:9px;border-radius:50%;border:1px solid var(--dourado);transition:background .4s,transform .4s var(--ease)}
+.pontos a.ativo{background:var(--dourado);transform:scale(1.25)}
+.pontos a span{position:absolute;right:22px;top:50%;transform:translate(8px,-50%);white-space:nowrap;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze);background:rgba(255,255,255,.9);padding:5px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s var(--ease)}
+.pontos a:hover span{opacity:1;transform:translate(0,-50%)}
+.pontos.claro a{border-color:rgba(255,255,255,.8)}
+.pontos.claro a.ativo{background:#fff}
+
+/* ============ SELEÇÃO (sacola) ============ */
+.sacola{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,140%);display:flex;align-items:center;gap:18px;padding:10px 10px 10px 24px;border-radius:999px;background:rgba(62,43,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;box-shadow:0 20px 50px -15px rgba(30,18,6,.6);transition:transform .7s var(--ease)}
+.sacola.on{transform:translate(-50%,0)}
+.sacola .q{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.8}
+.sacola b{font-family:var(--serif);font-size:22px;font-weight:500;color:#e5c597}
+.sacola .btn{padding:12px 22px}
+.gaveta-fundo{position:fixed;inset:0;z-index:70;background:rgba(40,26,12,.4);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .5s}
+.gaveta{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,100%);background:var(--off);transform:translateX(100%);transition:transform .7s var(--ease);display:flex;flex-direction:column}
+body.gaveta-on .gaveta{transform:none}
+body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
+.gaveta header{padding:30px 30px 20px;display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid var(--linha)}
+.gaveta header h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:36px;color:var(--bronze);line-height:1}
+.fechar{width:40px;height:40px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;color:var(--bronze);transition:transform .5s var(--ease),background .4s}
+.fechar:hover{transform:rotate(90deg);background:var(--rose)}
+.itens{flex:1;overflow:auto;padding:14px 30px}
+.item{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}
+.item img{width:58px;height:58px;border-radius:12px;object-fit:cover}
+.item h5{font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;line-height:1.1}
+.item small{font-size:12px;color:var(--tinta-2)}
+.item .rm{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado);border-bottom:1px solid transparent;transition:border-color .3s}
+.item .rm:hover{border-color:var(--dourado)}
+.gaveta footer{padding:24px 30px 30px;border-top:1px solid var(--linha);background:var(--branco)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.total span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--tinta-2)}
+.total b{font-family:var(--serif);font-size:34px;font-weight:500;color:var(--dourado)}
+.gaveta footer p{font-size:12px;color:var(--tinta-2);margin-bottom:18px}
+.gaveta footer .btn{width:100%;justify-content:center}
+
+/* ============ MODAL / LIGHTBOX ============ */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(40,26,12,.55);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .5s}
+.modal.on{opacity:1;pointer-events:auto}
+.caixa{position:relative;width:min(900px,100%);max-height:calc(100svh - 40px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;background:var(--branco);border-radius:26px;transform:translateY(30px) scale(.97);transition:transform .7s var(--ease)}
+.modal.on .caixa{transform:none}
+.caixa .foto{min-height:420px;background:var(--rose) center/cover}
+.caixa .conteudo{padding:44px 40px;display:flex;flex-direction:column}
+.caixa .fechar{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.9)}
+.caixa h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;line-height:1;color:var(--bronze);margin:12px 0 18px}
+.caixa .valor{font-family:var(--serif);font-size:38px;font-weight:500;color:var(--dourado)}
+.caixa .valor small{font-family:var(--sans);font-size:12px;color:var(--tinta-2);letter-spacing:.1em;margin-left:6px}
+.caixa p{color:var(--tinta-2);font-size:15px;margin:14px 0}
+.caixa ul{list-style:none;margin:6px 0 10px}
+.caixa li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.caixa li b{font-family:var(--serif);font-size:19px;font-weight:500;color:var(--dourado)}
+.caixa .lembrete{font-size:12.5px;padding:12px 16px;border-radius:12px;background:var(--off);color:var(--tinta-2);margin:auto 0 22px}
+.caixa .btn{align-self:flex-start}
+.luz{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(30,20,10,.9);opacity:0;pointer-events:none;transition:opacity .5s}
+.luz.on{opacity:1;pointer-events:auto}
+.luz figure{text-align:center;color:#fff}
+.luz img{max-width:min(86vw,780px);max-height:76svh;border-radius:18px;transform:scale(.96);transition:transform .6s var(--ease)}
+.luz.on img{transform:none}
+.luz figcaption{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:24px}
+.luz .nav{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);color:#fff;display:grid;place-items:center;transform:translateY(-50%);transition:background .4s,color .4s}
+.luz .nav:hover{background:#fff;color:var(--bronze)}
+.luz .ant{left:24px}.luz .prox{right:24px}
+.luz .fechar{position:absolute;top:22px;right:22px;border-color:rgba(255,255,255,.4);color:#fff}
+
+/* ============ RESPONSIVO ============ */
+@media (max-width:1240px){
+  .menu{display:none}
+  .hamb{display:grid}
+  .topo.aberto .menu{display:flex;position:fixed;inset:70px 16px auto auto;width:min(320px,calc(100% - 32px));flex-direction:column;gap:0;background:var(--off);border-radius:20px;padding:10px 24px;box-shadow:0 30px 60px -20px rgba(62,43,26,.4)}
+  .topo.aberto .menu a{display:block;padding:14px 0;color:var(--tinta-2);border-bottom:1px solid var(--linha)}
+  .topo.aberto .menu li:last-child a{border:0}
+  .topo .wrap{justify-content:flex-start}.topo .agendar,.topo .hamb{margin-left:auto}.topo .agendar+.hamb{margin-left:0}
+  .pontos{display:none}
+}
+@media (max-width:1000px){
+  .topo .btn.agendar{display:none}
+  .sobre-grid,.gran-grid,.laser-grid{grid-template-columns:1fr}
+  .arco{margin:0 auto 40px;width:82%}
+  .combo-grid,.pag-grid{grid-template-columns:1fr}
+  .combo{max-width:560px;width:100%;margin-inline:auto}
+  .laser .foto{min-height:360px}
+  .laser .foto::after{background:linear-gradient(0deg,var(--tinta),transparent 50%)}
+  .casos{position:static}
+  .pontos{display:none}
+}
+@media (max-width:720px){
+  .wrap{width:calc(100% - 32px)}
+  .capa-foto{width:100%;-webkit-mask-image:linear-gradient(0deg,transparent 8%,#000 55%);mask-image:linear-gradient(0deg,transparent 8%,#000 55%);background-position:center 10%}
+  .capa::after{background:linear-gradient(0deg,rgba(62,43,26,.92) 0%,rgba(62,43,26,.55) 45%,rgba(0,0,0,.1) 75%)}
+  .capa{min-height:100svh}
+  .capa-meio{align-items:flex-end;padding:0 0 26px}
+  .capa-foto{bottom:28%}
+  .vidro{padding:24px 22px 22px;margin-inline:auto;background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05))}
+  .vidro .sep{margin:16px auto 12px}.vidro em{font-size:27px}.vidro .acoes{margin-top:16px}
+  .logo-capa{width:min(220px,78%)}
+  .capa-nome{top:auto;bottom:24%;font-size:44vw}
+  .capa-base .wrap{justify-content:center;text-align:center;font-size:9px}
+  .capa-base .dir{display:none}
+  .rolar{display:none}
+  .filtros{width:100%;gap:0}
+  .filtros button{flex:1;padding:10px 4px;letter-spacing:.12em;font-size:10px}
+  .filtros button sup{display:none}
+  .busca{width:100%;min-width:0}
+  .grade{grid-template-columns:1fr 1fr;gap:12px}
+  .card h3{font-size:18px}
+  .card .info{flex-direction:column;align-items:flex-start;gap:4px;padding:14px}
+  .card .preco{text-align:left}
+  .card .inclui{display:none}
+  .mosaico{grid-template-columns:1fr 1fr;gap:10px}
+  .mosaico figure:nth-child(2){grid-row:auto;aspect-ratio:1}
+  .mosaico figcaption{transform:none;font-size:17px;padding:40px 14px 12px}
+  .casos{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .casos-tit{flex-direction:column}
+  .pilares{grid-template-columns:1fr}
+  .caixa{grid-template-columns:1fr}
+  .caixa .foto{min-height:280px}
+  .caixa .conteudo{padding:30px 24px}
+  .arco .mini{right:-14px}
+  .sacola{width:calc(100% - 24px);justify-content:space-between;bottom:12px;gap:10px;padding-left:18px;white-space:nowrap}
+  .sacola b{font-size:19px}.sacola .btn{padding:12px 16px;letter-spacing:.2em}
+  .cta .bg{width:100%;height:125vw;bottom:auto;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 45%);mask-image:linear-gradient(0deg,transparent 0%,#000 45%)}
+  .cta .wrap{min-height:0;padding:100vw 0 90px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{transform:none}}
+</style>
+</head>
+<body>
+
+
+
+<!-- TOPO -->
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a href="#capa" class="marca" aria-label="Jayane Carla — início"><span class="mono"><img class="m-b" src="assets/logo/monograma-branco.png" alt=""><img class="m-d" src="assets/logo/monograma-dourado.png" alt=""></span><b>JAYANE CARLA</b></a>
+    <ul class="menu" id="menu">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#perfuracoes">Perfurações</a></li>
+      <li><a href="#inspiracoes">Inspirações</a></li>
+      <li><a href="#combos">Combos</a></li>
+      <li><a href="#laser">Laserterapia</a></li>
+      <li><a href="#granuloma">Granuloma</a></li>
+      <li><a href="#pagamento">Pagamento</a></li>
+    </ul>
+    <a href="#agendar" class="btn btn-ouro agendar">Agendar</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menu"><span></span></button>
+  </div>
+</header>
+
+<!-- NAVEGAÇÃO LATERAL -->
+<ul class="pontos claro" id="pontos"></ul>
+
+<!-- CAPA -->
+<section class="capa" id="capa" data-nome="Início" data-escuro>
+  <div class="capa-fundo"></div>
+  <div class="capa-foto" role="img" aria-label="Jayane Carla segurando uma seringa, sorrindo"></div>
+  <div class="capa-nome">Jayane</div>
+  <div class="capa-meio">
+    <div class="wrap">
+      <div class="vidro in-a" style="animation-delay:.2s">
+        <h1><img class="logo-capa" src="assets/logo/logo-completo-branco.png" alt="Jayane Carla — Estética avançada &amp; perfuração humanizada"></h1>
+        <div class="sep"></div>
+        <em>Catálogo de serviços</em>
+        <span class="ano">2026</span>
+        <div class="acoes"><a href="#perfuracoes" class="btn btn-vidro">Explorar <span class="seta">→</span></a></div>
+      </div>
+    </div>
+  </div>
+  <div class="rolar"></div>
+  <div class="capa-base in-a" style="animation-delay:.6s">
+    <div class="wrap">
+      <div class="esq"><img class="mono" src="assets/logo/monograma-branco.png" alt=""><span>Estética avançada</span><span class="barra"></span><span>Perfuração humanizada</span></div>
+      <div class="dir">Cuidado · Delicadeza · Confiança</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre secao" id="sobre" data-nome="Sobre">
+  <div class="wrap sobre-grid">
+    <div class="arco rv">
+      <div class="principal"><img src="assets/fotos/jayane-2.jpg" alt="Jayane Carla em seu espaço" loading="lazy"></div>
+      <div class="mini"><img src="assets/fotos/jayane-4.jpg" alt="Jayane Carla diante do espelho" loading="lazy"></div>
+    </div>
+    <div class="sobre-txt">
+      <span class="eyebrow rv">01 — Sobre meu atendimento</span>
+      <h2 class="titulo rv d1">Cuidado em<br>cada detalhe</h2>
+      <p class="rv d2">Sou <strong>farmacêutica</strong> e ofereço um atendimento diferenciado para perfuração de orelhas para brincos e piercings, priorizando sempre a segurança e a satisfação de cada cliente.</p>
+      <p class="rv d2">Realizo todos os procedimentos em um ambiente confortável e seguro, com rigorosos cuidados de biossegurança, incluindo esterilização de materiais e joias.</p>
+      <div class="pilares">
+        <div class="pilar rv d1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h4>Biossegurança</h4><span>Materiais e joias esterilizados.</span>
+        </div>
+        <div class="pilar rv d2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+          <h4>Anamnese</h4><span>Furos simétricos e saudáveis.</span>
+        </div>
+        <div class="pilar rv d3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 3h12l3 6-9 12L3 9l3-6z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>
+          <h4>Joias certificadas</h4><span>Aço cirúrgico, ródio, titânio e ouro 18k antialérgicos.</span>
+        </div>
+        <div class="pilar rv d4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.6-7 10-7 10z"/></svg>
+          <h4>Humanizado</h4><span>Técnicas de alívio da dor e acompanhamento contínuo.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFURAÇÕES -->
+<section class="perf secao" id="perfuracoes" data-nome="Perfurações">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="eyebrow rv">02 — Catálogo de piercings</span>
+        <h2 class="titulo rv d1">Perfurações</h2>
+      </div>
+      <p class="rv d2">Abra cada perfuração para ver o que está incluso. Use o <b>+</b> para montar sua seleção e enviar direto pelo WhatsApp.</p>
+    </div>
+    <div class="ferramentas rv">
+      <div class="filtros" id="filtros">
+        <span class="pilula"></span>
+        <button data-f="todos" class="on">Todos<sup></sup></button>
+        <button data-f="orelha">Orelha<sup></sup></button>
+        <button data-f="rosto">Rosto<sup></sup></button>
+        <button data-f="corpo">Corpo<sup></sup></button>
+      </div>
+      <label class="busca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar perfuração…" autocomplete="off">
+      </label>
+    </div>
+    <div class="grade" id="grade"></div>
+    <div class="vazio" id="vazio">Nenhuma perfuração encontrada.</div>
+  </div>
+</section>
+
+<!-- INSPIRAÇÕES -->
+<section class="insp secao" id="inspiracoes" data-nome="Inspirações">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="eyebrow rv">03 — Composições</span>
+        <h2 class="titulo rv d1">Inspirações</h2>
+      </div>
+      <p class="rv d2">Combinações reais feitas no estúdio. Clique para ampliar.</p>
+    </div>
+    <div class="mosaico" id="mosaico"></div>
+  </div>
+</section>
+
+<!-- COMBOS -->
+<section class="combos secao" id="combos" data-nome="Combos">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="eyebrow rv">04 — Condições especiais</span>
+        <h2 class="titulo rv d1">Combos de perfuração</h2>
+      </div>
+      <p class="rv d2">Mais de uma perfuração no mesmo atendimento, com joia simples inclusa.</p>
+    </div>
+    <div class="combo-grid" id="comboGrid"></div>
+    <p class="nota rv">Observação: o combo é de uso único e intransferível.</p>
+  </div>
+</section>
+
+<!-- LASER -->
+<section class="laser" id="laser" data-nome="Laserterapia" data-escuro>
+  <div class="laser-grid">
+    <div class="foto"><img src="assets/extras/laser.jpg" alt="Aplicação de laser após perfuração" loading="lazy"></div>
+    <div class="txt">
+      <span class="selo rv">Incluso na perfuração</span>
+      <h2 class="titulo rv d1">Laser<span>terapia</span></h2>
+      <p class="rv d2">A técnica de perfuração humanizada varia conforme a idade do cliente e o local a ser perfurado. O laser acelera a cicatrização, minimiza queloides e diminui a dor.</p>
+      <ul class="etapas">
+        <li class="rv d1"><i>01</i>Identificação de pontos de acupuntura</li>
+        <li class="rv d1"><i>02</i>Aplicação de anestésico local</li>
+        <li class="rv d2"><i>03</i>Limpeza antisséptica</li>
+        <li class="rv d2"><i>04</i>Localização de vasos para reduzir sangramentos</li>
+        <li class="rv d3"><i>05</i>Perfuração e inserção da joia</li>
+        <li class="rv d3"><i>06</i>Laser para cicatrização e alívio da dor</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GRANULOMA -->
+<section class="gran secao" id="granuloma" data-nome="Granuloma">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="eyebrow rv">05 — Protocolo exclusivo</span>
+        <h2 class="titulo rv d1">Tratamento de granuloma</h2>
+      </div>
+      <p class="rv d2">Um acompanhamento completo, da avaliação à finalização.</p>
+    </div>
+    <div class="gran-grid">
+      <div>
+        <ol class="passos">
+          <li class="passo rv"><span class="n">1</span><div><h4>Avaliação</h4><p>Análise do caso por foto ou presencialmente, com agendamento prévio via WhatsApp, em Olinda.</p></div></li>
+          <li class="passo rv d1"><span class="n">2</span><div><h4>Triagem</h4><p>Cada caso pode ter um tratamento diferente, baseado na avaliação.</p></div></li>
+          <li class="passo rv d2"><span class="n">3</span><div><h4>Tratamento em andamento</h4><p>O paciente recebe orientações e itens para continuar o tratamento em casa. A responsabilidade é compartilhada, e o não cumprimento das orientações pode eximir a clínica de responsabilidades.</p></div></li>
+          <li class="passo rv d3"><span class="n">4</span><div><h4>Reavaliação</h4><p>Após iniciar o tratamento, o paciente tem direito a uma consulta de acompanhamento em até 7 dias, podendo estender até 10 dias.</p></div></li>
+          <li class="passo rv d4"><span class="n">5</span><div><h4>Finalização</h4><p>Acompanhamento presencial do laser e taxa de material em até 7 dias. Suporte adicional via WhatsApp; novas avaliações presenciais terão custo adicional.</p></div></li>
+        </ol>
+        <div class="destaque rv">Ao iniciar o tratamento, o paciente tem direito à laserterapia durante o acompanhamento presencial.</div>
+      </div>
+      <div class="casos rv d2" id="casos">
+        <div class="casos-tit"><h3>Antes &amp; depois</h3><span>Arraste para comparar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGAMENTO -->
+<section class="pag secao" id="pagamento" data-nome="Pagamento">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="eyebrow rv">06 — Facilidades</span>
+        <h2 class="titulo rv d1">Formas de pagamento</h2>
+      </div>
+    </div>
+    <div class="pag-grid">
+      <div class="forma rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
+        <h4>Débito<br>ou crédito</h4>
+        <div class="bandeiras"><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Hipercard</span><span>Amex</span><span>Diners</span></div>
+      </div>
+      <div class="forma rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <h4>Até 2x<br>sem juros</h4>
+        <p>Parcelamos em até 2x sem juros a partir de R$ 100.</p>
+      </div>
+      <div class="forma rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M8.5 12h7"/></svg></div>
+        <h4>Pix<br>ou dinheiro</h4>
+        <p>Pagamento à vista no dia do atendimento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="cta" id="agendar" data-nome="Agendar" data-escuro>
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="eyebrow rv">07 — Agendamento</span>
+    <h2 class="titulo rv d1">Faça seu agendamento</h2>
+    <p class="rv d2">Tire suas dúvidas, escolha sua joia e reserve seu horário. Atendimento com hora marcada em Olinda.</p>
+    <div class="acoes rv d3">
+      <a class="btn btn-ouro" id="ctaZap" target="_blank" rel="noopener">Agendar pelo WhatsApp <span class="seta">→</span></a>
+      <a href="#perfuracoes" class="btn btn-vidro">Ver perfurações</a>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="assets/logo/logo-completo-branco.png" alt="Jayane Carla — Estética avançada &amp; perfuração humanizada" style="height:92px;width:auto">
+    <span>Cuidado · Delicadeza · Confiança</span>
+    <span>Olinda — PE</span>
+  </div>
+</footer>
+
+<!-- SACOLA / GAVETA -->
+<div class="sacola" id="sacola">
+  <span class="q" id="sacolaQ">0 itens</span>
+  <b id="sacolaT">R$ 0</b>
+  <button class="btn btn-ouro" id="abrirGaveta">Ver seleção <span class="seta">→</span></button>
+</div>
+<div class="gaveta-fundo" id="gavetaFundo"></div>
+<aside class="gaveta" aria-label="Sua seleção">
+  <header>
+    <div><span class="eyebrow">Sua seleção</span><h3>Perfurações</h3></div>
+    <button class="fechar" id="fecharGaveta" aria-label="Fechar">✕</button>
+  </header>
+  <div class="itens" id="itens"></div>
+  <footer>
+    <div class="total"><span>Total estimado</span><b id="totalG">R$ 0</b></div>
+    <p>Valores avulsos. Com 2 ou mais perfurações, pergunte pelos combos.</p>
+    <a class="btn btn-ouro" id="enviarZap" target="_blank" rel="noopener">Enviar pelo WhatsApp <span class="seta">→</span></a>
+  </footer>
+</aside>
+
+<!-- MODAL DETALHE -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="caixa">
+    <div class="foto" id="mFoto"></div>
+    <div class="conteudo">
+      <span class="eyebrow" id="mCat"></span>
+      <h3 id="mNome"></h3>
+      <div class="valor" id="mValor"></div>
+      <p id="mDesc"></p>
+      <ul id="mExtras"></ul>
+      <div class="lembrete">Joias sujeitas à disponibilidade. Joias à parte podem ser escolhidas no atendimento.</div>
+      <button class="btn btn-ouro" id="mAdd">Adicionar à seleção</button>
+    </div>
+    <button class="fechar" id="mFechar" aria-label="Fechar">✕</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="luz" id="luz">
+  <figure><img id="luzImg" alt=""><figcaption id="luzCap"></figcaption></figure>
+  <button class="nav ant" id="luzAnt" aria-label="Anterior">←</button>
+  <button class="nav prox" id="luzProx" aria-label="Próxima">→</button>
+  <button class="fechar" id="luzFechar" aria-label="Fechar">✕</button>
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+// Coloque o número com DDI+DDD, só dígitos. Ex.: '5581999999999'. Vazio = o WhatsApp pergunta o contato.
+const WHATSAPP = '5581995050952';
+
+const AC = 'Incluso joia simples em aço cirúrgico na cor silver ou banhada a ouro 24k';
+const P = [
+  {id:'lobulo',nome:'Lóbulo Adulto',cat:'orelha',preco:100,un:'cada',desc:'Primeiro, segundo, terceiro ou quarto furo. O valor inclui par de brincos em aço cirúrgico, na cor silver ou banhados a ouro 24k.'},
+  {id:'conch',nome:'Conch',cat:'orelha',preco:180,desc:AC+' — ponto de luz ou argola simples (verificar disponibilidade).'},
+  {id:'helix',nome:'Hélix',cat:'orelha',preco:180,desc:AC+' — ponto de luz ou argola simples (verificar disponibilidade).',extras:[['Dupla hélix',250],['Tripla hélix',320]]},
+  {id:'tragus',nome:'Tragus',cat:'orelha',preco:180,desc:AC+' — ponto de luz (verificar disponibilidade).'},
+  {id:'daith',nome:'Daith',cat:'orelha',preco:220,desc:AC+' (verificar disponibilidade).'},
+  {id:'flat',nome:'Flat',cat:'orelha',preco:180,desc:'Incluso joia simples na cor silver ou banhada a ouro 24k — ponto de luz (verificar disponibilidade).'},
+  {id:'industrial',nome:'Industrial',cat:'orelha',preco:180,desc:AC+' (verificar disponibilidade).'},
+  {id:'anti-tragus',nome:'Anti-tragus',cat:'orelha',preco:200,desc:AC+' — ponto de luz ou argola (verificar disponibilidade).'},
+  {id:'anti-helix',nome:'Anti-hélix',cat:'orelha',preco:180,desc:AC+' — ponto de luz (verificar disponibilidade).',extras:[['Três furos',250]]},
+  {id:'australiano',nome:'Australiano',cat:'orelha',preco:250,un:'cada trio',desc:'Incluso joia simples em titânio na cor silver ou banhada a ouro 24k — 3 pontos de luz em titânio.'},
+  {id:'rook',nome:'Rook',cat:'orelha',preco:220,desc:AC+' — argola ou ponto de luz (verificar disponibilidade).'},
+  {id:'snug',nome:'Snug',cat:'orelha',preco:190,desc:'Incluso joia de titânio (modelo a consultar).'},
+  {id:'mid-helix',nome:'Mid Hélix',cat:'orelha',preco:180,desc:AC+' — ponto de luz (verificar disponibilidade).'},
+  {id:'septo',nome:'Septo',cat:'rosto',preco:190,desc:AC+' — argola (verificar disponibilidade).'},
+  {id:'nostril',nome:'Nostril',cat:'rosto',preco:180,desc:'Incluso joia simples em titânio na cor silver ou banhada a ouro 24k — ponto de luz ou argola simples (verificar disponibilidade).'},
+  {id:'side-labret',nome:'Side Labret',cat:'rosto',preco:250,desc:AC+' — ponto de luz (verificar disponibilidade).'},
+  {id:'medusa',nome:'Medusa',cat:'rosto',preco:250,desc:AC+' — ponto de luz (verificar disponibilidade).'},
+  {id:'vertical-labret',nome:'Vertical Labret',cat:'rosto',preco:250,desc:AC+' — ponto de luz (verificar disponibilidade).'},
+  {id:'supercilio',nome:'Supercílio',cat:'rosto',preco:190,desc:'Incluso joia simples em titânio (modelo a consultar).'},
+  {id:'umbigo',nome:'Umbigo',cat:'corpo',preco:190,desc:'Incluso joia de titânio (modelo a consultar).'},
+  {id:'mamilo',nome:'Mamilo',cat:'corpo',preco:200,un:'um lado',desc:'Incluso joia simples em titânio (modelo a consultar).',extras:[['Ambos os lados',300]],sensivel:true},
+  {id:'dermal',nome:'Dermal',cat:'corpo',preco:300,desc:'Incluso ponto de luz em titânio (verificar disponibilidade).'},
+];
+const INSP = ['Furo Flat','Conch e Lóbulo','Hélix','Hélix e Mid Hélix','Conch, Lóbulo e Tragus','Daith','Flat e Hélix','Conch e Hélix','Mid Hélix, Hélix e Conch'];
+const COMBOS = [
+  {n:'Combo 1',d:'Duas perfurações no valor de R$ 180 cada.',de:360,por:290,img:'assets/inspiracoes/insp-8.jpg'},
+  {n:'Combo 2',d:'Duas perfurações, sendo uma de R$ 220 e outra de R$ 180.',de:400,por:330,img:'assets/extras/combo-2.jpg'},
+  {n:'Combo 3',d:'Três perfurações de R$ 180 cada.',de:540,por:430,img:'assets/extras/combo-3.jpg'},
+];
+const CAT = {orelha:'Orelha',rosto:'Rosto',corpo:'Corpo'};
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+const $ = s => document.querySelector(s);
+const zap = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
+const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>';
+
+/* ===== CARDS ===== */
+const grade = $('#grade');
+grade.innerHTML = P.map(p => `
+  <article class="card rv${p.sensivel?' sensivel':''}" data-id="${p.id}" data-cat="${p.cat}">
+    <div class="foto">
+      <img src="assets/piercings/${p.id}.jpg" alt="Piercing ${p.nome}" loading="lazy">
+      ${p.sensivel?'<span class="aviso">Imagem sensível · passe o mouse</span>':''}
+      <span class="tag">${CAT[p.cat]}</span>
+      <div class="inclui">${p.desc}<br><u>Ver detalhes</u></div>
+    </div>
+    <button class="add" aria-label="Adicionar ${p.nome} à seleção">${plus}</button>
+    <div class="info">
+      <h3>${p.nome}</h3>
+      <div class="preco"><b>${brl(p.preco)}</b>${p.un?`<small>${p.un}</small>`:''}</div>
+    </div>
+  </article>`).join('');
+
+/* filtros + busca */
+const filtros = $('#filtros'), pil = filtros.querySelector('.pilula');
+let filtro = 'todos';
+filtros.querySelectorAll('button').forEach(b => {
+  const f = b.dataset.f; b.querySelector('sup').textContent = f==='todos'?P.length:P.filter(p=>p.cat===f).length;
+  b.onclick = () => { filtro = f; filtros.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); moverPilula(); aplicar(); };
+});
+function moverPilula(){ const b = filtros.querySelector('.on'); pil.style.left = b.offsetLeft+'px'; pil.style.width = b.offsetWidth+'px'; }
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function aplicar(){
+  const q = norm($('#busca').value.trim()); let n=0;
+  grade.querySelectorAll('.card').forEach(c => {
+    const p = P.find(x=>x.id===c.dataset.id);
+    const ok = (filtro==='todos'||p.cat===filtro) && (!q || norm(p.nome+' '+p.desc).includes(q));
+    c.classList.toggle('oculto',!ok); if(ok){n++; c.classList.add('in');}
+  });
+  $('#vazio').style.display = n? 'none':'block';
+}
+$('#busca').addEventListener('input', aplicar);
+addEventListener('resize', moverPilula); document.fonts.ready.then(moverPilula);
+
+/* ===== SELEÇÃO ===== */
+let sel = [];
+try { sel = JSON.parse(localStorage.getItem('jc-sel')||'[]').filter(id=>P.some(p=>p.id===id)); } catch(e){}
+function salvar(){ try{localStorage.setItem('jc-sel',JSON.stringify(sel));}catch(e){} }
+function alternar(id){ sel = sel.includes(id) ? sel.filter(x=>x!==id) : [...sel,id]; salvar(); render(); }
+function render(){
+  grade.querySelectorAll('.card').forEach(c=>c.classList.toggle('selecionado',sel.includes(c.dataset.id)));
+  const itens = sel.map(id=>P.find(p=>p.id===id)), total = itens.reduce((s,p)=>s+p.preco,0);
+  $('#sacola').classList.toggle('on', sel.length>0);
+  $('#sacolaQ').textContent = sel.length + (sel.length===1?' item':' itens');
+  $('#sacolaT').textContent = $('#totalG').textContent = brl(total);
+  $('#itens').innerHTML = itens.map(p=>`<div class="item"><img src="assets/piercings/${p.id}.jpg" alt=""><div><h5>${p.nome}</h5><small>${brl(p.preco)}${p.un?' · '+p.un:''}</small></div><button class="rm" data-id="${p.id}">Remover</button></div>`).join('') || '<p style="padding:30px 0;color:var(--tinta-2)">Nenhuma perfuração selecionada.</p>';
+  $('#itens').querySelectorAll('.rm').forEach(b=>b.onclick=()=>alternar(b.dataset.id));
+  const msg = 'Olá, Jayane! Vi o catálogo e gostaria de agendar:\n' + itens.map(p=>`• ${p.nome} (${brl(p.preco)})`).join('\n') + `\n\nTotal estimado: ${brl(total)}`;
+  $('#enviarZap').href = zap(msg);
+  if(modalAtual) $('#mAdd').textContent = sel.includes(modalAtual.id)?'Remover da seleção':'Adicionar à seleção';
+}
+$('#abrirGaveta').onclick = ()=>document.body.classList.add('gaveta-on');
+$('#fecharGaveta').onclick = $('#gavetaFundo').onclick = ()=>document.body.classList.remove('gaveta-on');
+$('#ctaZap').href = zap('Olá, Jayane! Vi o catálogo e gostaria de agendar um horário.');
+
+/* ===== MODAL ===== */
+let modalAtual = null;
+grade.addEventListener('click', e => {
+  const card = e.target.closest('.card'); if(!card) return;
+  if(e.target.closest('.add')){ alternar(card.dataset.id); return; }
+  if(card.classList.contains('sensivel') && !card.classList.contains('revelado') && matchMedia('(hover:none)').matches){ card.classList.add('revelado'); return; }
+  abrirModal(P.find(p=>p.id===card.dataset.id));
+});
+function abrirModal(p){
+  modalAtual = p;
+  $('#mFoto').style.backgroundImage = `url(assets/piercings/${p.id}.jpg)`;
+  $('#mCat').textContent = 'Perfuração · ' + CAT[p.cat];
+  $('#mNome').textContent = p.nome;
+  $('#mValor').innerHTML = brl(p.preco) + (p.un?`<small>${p.un}</small>`:'');
+  $('#mDesc').textContent = p.desc;
+  $('#mExtras').innerHTML = (p.extras||[]).map(([n,v])=>`<li><span>${n}</span><b>${brl(v)}</b></li>`).join('');
+  render(); $('#modal').classList.add('on');
+}
+function fecharModal(){ $('#modal').classList.remove('on'); modalAtual=null; }
+$('#mAdd').onclick = ()=>{ alternar(modalAtual.id); };
+$('#mFechar').onclick = fecharModal;
+$('#modal').onclick = e=>{ if(e.target.id==='modal') fecharModal(); };
+
+/* ===== INSPIRAÇÕES + LIGHTBOX ===== */
+$('#mosaico').innerHTML = INSP.map((t,i)=>`<figure class="rv d${i%3}" data-i="${i}"><img src="assets/inspiracoes/insp-${i+1}.jpg" alt="${t}" loading="lazy"><figcaption><small>Inspiração ${String(i+1).padStart(2,'0')}</small>${t}</figcaption></figure>`).join('');
+let li = 0;
+function luz(i){ li=(i+INSP.length)%INSP.length; $('#luzImg').src=`assets/inspiracoes/insp-${li+1}.jpg`; $('#luzImg').alt=INSP[li]; $('#luzCap').textContent=INSP[li]; $('#luz').classList.add('on'); }
+$('#mosaico').addEventListener('click',e=>{ const f=e.target.closest('figure'); if(f) luz(+f.dataset.i); });
+$('#luzAnt').onclick=()=>luz(li-1); $('#luzProx').onclick=()=>luz(li+1);
+$('#luzFechar').onclick=()=>$('#luz').classList.remove('on');
+$('#luz').onclick=e=>{ if(e.target.id==='luz') $('#luz').classList.remove('on'); };
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ fecharModal(); $('#luz').classList.remove('on'); document.body.classList.remove('gaveta-on'); }
+  if($('#luz').classList.contains('on')){ if(e.key==='ArrowLeft') luz(li-1); if(e.key==='ArrowRight') luz(li+1); }
+});
+
+/* ===== COMBOS ===== */
+$('#comboGrid').innerHTML = COMBOS.map((c,i)=>`
+  <article class="combo rv d${i+1}">
+    <span class="econ">Economize ${brl(c.de-c.por)}</span>
+    <div class="img"><img src="${c.img}" alt="${c.n}" loading="lazy"></div>
+    <div class="corpo">
+      <span class="num">${c.n}</span>
+      <p class="desc">${c.d}</p>
+      <div class="valores"><span class="de">de ${brl(c.de)}</span><span class="por">${brl(c.por)}</span></div>
+      <p class="obs">Com joia simples inclusa. Caso seja adicionada joia por fora, a joia simples não será inclusa.</p>
+      <a class="btn btn-linha" target="_blank" rel="noopener" href="${zap('Olá, Jayane! Tenho interesse no '+c.n+' ('+c.d+') por '+brl(c.por)+'.')}">Quero este <span class="seta">→</span></a>
+    </div>
+  </article>`).join('');
+
+/* ===== ANTES & DEPOIS ===== */
+const casos = $('#casos');
+[1,2,3].forEach(n=>{
+  const d = document.createElement('div'); d.className='ba';
+  d.innerHTML = `<img src="assets/granuloma/caso${n}-antes.jpg" alt="Caso ${n} antes" loading="lazy"><img class="depois" src="assets/granuloma/caso${n}-depois.jpg" alt="Caso ${n} depois" loading="lazy"><span class="linha"></span><span class="rot a">Antes</span><span class="rot d">Depois</span>`;
+  const set = x => { const r=d.getBoundingClientRect(); d.style.setProperty('--pos', Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%'); };
+  let arr=false;
+  d.addEventListener('pointerdown',e=>{arr=true;d.setPointerCapture(e.pointerId);set(e.clientX);});
+  d.addEventListener('pointermove',e=>{ if(arr||e.pointerType==='mouse') set(e.clientX); });
+  d.addEventListener('pointerup',()=>arr=false);
+  d.addEventListener('pointerleave',()=>{ if(!arr) d.style.setProperty('--pos','50%'); });
+  casos.appendChild(d);
+});
+
+/* ===== TOPO, MENU, PONTOS, REVELAR ===== */
+const topo = $('#topo');
+$('#hamb').onclick = ()=>topo.classList.toggle('aberto');
+$('#menu').addEventListener('click',()=>topo.classList.remove('aberto'));
+const secoes = [...document.querySelectorAll('section[data-nome]')];
+$('#pontos').innerHTML = secoes.map(s=>`<li><a href="#${s.id}"><span>${s.dataset.nome}</span></a></li>`).join('');
+const pontos = [...document.querySelectorAll('#pontos a')], links=[...document.querySelectorAll('.menu a')];
+function aoRolar(){
+  topo.classList.toggle('solido', scrollY > innerHeight*.6);
+  let atual = secoes[0];
+  secoes.forEach(s=>{ if(s.getBoundingClientRect().top < innerHeight*.45) atual = s; });
+  pontos.forEach(a=>a.classList.toggle('ativo', a.hash==='#'+atual.id));
+  links.forEach(a=>a.classList.toggle('ativo', a.hash==='#'+atual.id));
+  $('#pontos').classList.toggle('claro', atual.hasAttribute('data-escuro'));
+}
+addEventListener('scroll', aoRolar, {passive:true}); aoRolar();
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+render(); moverPilula();
+</script>
+</body>
+</html>
