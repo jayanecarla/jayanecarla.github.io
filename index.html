@@ -200,7 +200,8 @@ section{position:relative}
 .insp{background:var(--branco)}
 .mosaico{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .mosaico figure{position:relative;border-radius:var(--raio);overflow:hidden;aspect-ratio:1;cursor:zoom-in;background:var(--rose)}
-.mosaico figure:nth-child(2){grid-row:span 2;aspect-ratio:auto}
+.mosaico figure:nth-child(2),.mosaico figure:nth-child(8){grid-row:span 2;aspect-ratio:auto}
+.mosaico figure:nth-child(8) img{object-position:center 62%}
 .mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease),filter 1s}
 .mosaico figure:hover img{transform:scale(1.07)}
 .mosaico figure::before{content:"";position:absolute;inset:14px;z-index:2;border:1px solid rgba(255,255,255,.75);border-radius:calc(var(--raio) - 6px);opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -410,7 +411,7 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
   .card .preco{text-align:left}
   .card .inclui{display:none}
   .mosaico{grid-template-columns:1fr 1fr;gap:10px}
-  .mosaico figure:nth-child(2){grid-row:auto;aspect-ratio:1}
+  .mosaico figure:nth-child(2),.mosaico figure:nth-child(8){grid-row:auto;aspect-ratio:1}
   .mosaico figcaption{transform:none;font-size:17px;padding:40px 14px 12px}
   .casos{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .casos-tit{flex-direction:column}
@@ -547,7 +548,7 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
         <span class="eyebrow rv">03 — Composições</span>
         <h2 class="titulo rv d1">Inspirações</h2>
       </div>
-      <p class="rv d2">Combinações reais feitas no estúdio. Clique para ampliar.</p>
+      <p class="rv d2">Ideias de composição para você se inspirar. Clique para ampliar.</p>
     </div>
     <div class="mosaico" id="mosaico"></div>
   </div>
@@ -742,7 +743,8 @@ const P = [
   {id:'mamilo',nome:'Mamilo',cat:'corpo',preco:200,un:'um lado',desc:'Incluso joia simples em titânio (modelo a consultar).',extras:[['Ambos os lados',300]],sensivel:true},
   {id:'dermal',nome:'Dermal',cat:'corpo',preco:300,desc:'Incluso ponto de luz em titânio (verificar disponibilidade).'},
 ];
-const INSP = ['Furo Flat','Conch e Lóbulo','Hélix','Hélix e Mid Hélix','Conch, Lóbulo e Tragus','Daith','Flat e Hélix','Conch e Hélix','Mid Hélix, Hélix e Conch'];
+// [número do arquivo insp-N.jpg, legenda] — a 2ª e a 8ª posição são as fotos altas do mosaico
+const INSP = [[1,'Furo Flat'],[2,'Conch e Lóbulo'],[3,'Hélix'],[4,'Hélix e Mid Hélix'],[5,'Conch, Lóbulo e Tragus'],[6,'Daith'],[7,'Flat e Hélix'],[10,'Flat, Conch, Tragus e Lóbulo'],[8,'Conch e Hélix'],[9,'Mid Hélix, Hélix e Conch']];
 const COMBOS = [
   {n:'Combo 1',d:'Duas perfurações no valor de R$ 180 cada.',de:360,por:290,img:'assets/inspiracoes/insp-8.jpg'},
   {n:'Combo 2',d:'Duas perfurações, sendo uma de R$ 220 e outra de R$ 180.',de:400,por:330,img:'assets/extras/combo-2.jpg'},
@@ -837,9 +839,9 @@ $('#mFechar').onclick = fecharModal;
 $('#modal').onclick = e=>{ if(e.target.id==='modal') fecharModal(); };
 
 /* ===== INSPIRAÇÕES + LIGHTBOX ===== */
-$('#mosaico').innerHTML = INSP.map((t,i)=>`<figure class="rv d${i%3}" data-i="${i}"><img src="assets/inspiracoes/insp-${i+1}.jpg" alt="${t}" loading="lazy"><figcaption><small>Inspiração ${String(i+1).padStart(2,'0')}</small>${t}</figcaption></figure>`).join('');
+$('#mosaico').innerHTML = INSP.map(([n,t],i)=>`<figure class="rv d${i%3}" data-i="${i}"><img src="assets/inspiracoes/insp-${n}.jpg" alt="${t}" loading="lazy"><figcaption><small>Inspiração ${String(i+1).padStart(2,'0')}</small>${t}</figcaption></figure>`).join('');
 let li = 0;
-function luz(i){ li=(i+INSP.length)%INSP.length; $('#luzImg').src=`assets/inspiracoes/insp-${li+1}.jpg`; $('#luzImg').alt=INSP[li]; $('#luzCap').textContent=INSP[li]; $('#luz').classList.add('on'); }
+function luz(i){ li=(i+INSP.length)%INSP.length; const [n,t]=INSP[li]; $('#luzImg').src=`assets/inspiracoes/insp-${n}.jpg`; $('#luzImg').alt=t; $('#luzCap').textContent=t; $('#luz').classList.add('on'); }
 $('#mosaico').addEventListener('click',e=>{ const f=e.target.closest('figure'); if(f) luz(+f.dataset.i); });
 $('#luzAnt').onclick=()=>luz(li-1); $('#luzProx').onclick=()=>luz(li+1);
 $('#luzFechar').onclick=()=>$('#luz').classList.remove('on');
