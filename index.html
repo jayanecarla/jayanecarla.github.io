@@ -509,6 +509,7 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
       <li data-area="perfuracao"><a href="#combos">Combos</a></li>
       <li data-area="perfuracao"><a href="#granuloma">Granuloma</a></li>
       <li data-area="estetica"><a href="#procedimentos">Procedimentos</a></li>
+      <li data-area="estetica"><a href="#resultados">Resultados</a></li>
       <li data-area="perfuracao"><a class="troca" href="#estetica">Estética</a></li>
       <li data-area="estetica"><a class="troca" href="#perfuracao">Perfuração</a></li>
     </ul>
@@ -722,6 +723,20 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
   </div>
 </section>
 
+<!-- RESULTADOS -->
+<section class="result secao" id="resultados" data-area="estetica" data-nome="Resultados">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Harmonização glútea</span>
+        <h2 class="titulo rv d1">Antes &amp; depois</h2>
+      </div>
+      <p class="rv d2">Arraste para comparar. Os resultados variam de pessoa para pessoa.</p>
+    </div>
+    <div class="result-grid" id="resultGrid"></div>
+  </div>
+</section>
+
 <!-- PAGAMENTO (faixa) -->
 <section class="pagto" id="pagamento" aria-label="Formas de pagamento">
   <div class="wrap">
@@ -831,7 +846,7 @@ const P = [
 // ===== ESTÉTICA =====
 // preco:null mostra "Sob consulta"; img:'' mostra o monograma no lugar da foto. Com foto: img:'assets/estetica/arquivo.jpg'
 const E = [
-  {id:'harmonizacao-glutea',nome:'Harmonização glútea',preco:1999,apartir:true,desc:'Procedimento estético para a região glútea, planejado de acordo com a avaliação de cada cliente.'},
+  {id:'harmonizacao-glutea',nome:'Harmonização glútea',img:'assets/estetica/glutea1-depois.jpg',preco:1999,apartir:true,desc:'Procedimento estético para a região glútea, planejado de acordo com a avaliação de cada cliente.'},
   {id:'preenchimento-labial',nome:'Preenchimento labial',preco:null,desc:'Procedimento estético para os lábios, planejado de acordo com a avaliação de cada cliente.'},
   {id:'hof',nome:'Harmonização orofacial',preco:null,desc:'Conjunto de procedimentos estéticos para o rosto, definido na avaliação.'},
   {id:'lobuloplastia',nome:'Lobuloplastia química',preco:160,apartir:true,desc:'Procedimento para o lóbulo da orelha rasgado ou alargado. O valor final depende da avaliação.'},
@@ -981,6 +996,7 @@ function comparar(onde, antes, depois, alt){
   onde.appendChild(d);
 }
 [1,2,3].forEach(n=>comparar(casos, `assets/granuloma/caso${n}-antes.jpg`, `assets/granuloma/caso${n}-depois.jpg`, 'Caso '+n));
+[1,2].forEach(n=>comparar($('#resultGrid'), `assets/estetica/glutea${n}-antes.jpg`, `assets/estetica/glutea${n}-depois.jpg`, 'Harmonização glútea'));
 
 /* ===== TOPO, MENU, PONTOS, REVELAR ===== */
 const topo = $('#topo');
