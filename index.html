@@ -26,7 +26,7 @@
   --raio:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:light}
 body{background:var(--off);color:var(--tinta);font-family:var(--sans);font-weight:300;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -366,6 +366,58 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
 .luz .ant{left:24px}.luz .prox{right:24px}
 .luz .fechar{position:absolute;top:22px;right:22px;border-color:rgba(255,255,255,.4);color:#fff}
 
+/* faixas enxutas: laserterapia e pagamento */
+.faixa{background:var(--tinta);color:var(--off)}
+.faixa .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,70px);align-items:center;padding:52px 0}
+.faixa h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(36px,4vw,50px);line-height:1}
+.faixa small{display:block;color:#d9b47c;font-size:13px;margin-top:8px}
+.faixa p{color:rgba(243,236,226,.85);font-size:16px;max-width:620px}
+.pagto{background:var(--branco)}
+.pagto .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,50px);padding:46px 0}
+.pagto h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:27px;line-height:1.15;color:var(--bronze)}
+.pagto p{font-size:14px;color:var(--tinta-2);margin-top:6px}
+/* ============ ÁREAS (início · perfuração · estética) ============ */
+.fora{display:none!important}
+.serv{background:var(--off)}
+.escolha{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.porta{position:relative;display:flex;align-items:flex-end;min-height:clamp(420px,46vw,580px);border-radius:28px;overflow:hidden;color:#fff;isolation:isolate;box-shadow:0 40px 80px -50px rgba(62,43,26,.7)}
+.porta .img{position:absolute;inset:0;z-index:-2;background-size:cover;transition:transform 1.6s var(--ease)}
+.porta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(50,34,18,.88) 0%,rgba(50,34,18,.45) 38%,rgba(50,34,18,0) 70%)}
+.porta::before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.7);border-radius:18px;opacity:0;transform:scale(1.03);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
+.porta:hover .img{transform:scale(1.06)}
+.porta:hover::before{opacity:1;transform:none}
+.porta .corpo{padding:clamp(28px,4vw,46px)}
+.porta small{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#f0d9b5}
+.porta h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(38px,4.6vw,60px);line-height:1;margin:12px 0 12px}
+.porta p{font-size:15px;color:rgba(255,255,255,.88);max-width:380px;margin-bottom:24px}
+.img-perf{background-image:url(assets/inspiracoes/insp-10.jpg);background-position:center 58%}
+.img-est{background-image:url(assets/estetica/atendimento.jpg);background-position:center 46%}
+
+.abre{min-height:min(600px,78svh);display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(110deg,#4a3826,#6b5139);color:#fff;isolation:isolate}
+.abre .img{position:absolute;inset:0 0 0 auto;width:58%;z-index:-2;background-size:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.abre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(50,34,18,.5) 0%,transparent 26%),linear-gradient(0deg,rgba(50,34,18,.55) 0%,transparent 45%)}
+.abre .wrap{padding:130px 0 56px}
+.abre .eyebrow{color:#f0d9b5}
+.abre .titulo{color:#fff;margin:16px 0 16px}
+.abre p{max-width:440px;color:rgba(255,255,255,.88);font-size:16px}
+.chave{display:inline-flex;gap:4px;margin-top:30px;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(50,34,18,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chave a{padding:11px 22px;border-radius:999px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:background .4s,color .4s}
+.chave a:hover{background:rgba(255,255,255,.16)}
+.chave a.on{background:#fff;color:var(--bronze)}
+.est{background:var(--off)}
+.result{background:var(--branco)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.result .ba{aspect-ratio:712/632}
+.grade.larga{grid-template-columns:repeat(3,1fr)}
+.grade.larga .foto{aspect-ratio:1}
+.total{gap:16px}.total b{font-size:28px;white-space:nowrap}.total span{letter-spacing:.16em}
+.card .semfoto{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;color:var(--bronze);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.card .semfoto img{width:auto;height:84px;opacity:.55;object-fit:contain}
+.card:hover .semfoto img{transform:none}
+.card .preco .def{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--tinta-2)}
+.item .mini-mono{width:58px;height:58px;border-radius:12px;background:var(--rose);display:grid;place-items:center}
+.item .mini-mono img{width:auto;height:32px;border-radius:0}
+
 /* ============ RESPONSIVO ============ */
 @media (max-width:1240px){
   .menu{display:none}
@@ -425,6 +477,19 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
   .cta .bg{width:100%;height:125vw;bottom:auto;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 45%);mask-image:linear-gradient(0deg,transparent 0%,#000 45%)}
   .cta .wrap{min-height:0;padding:100vw 0 90px}
 }
+@media (max-width:1000px){.grade.larga{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){
+  .escolha{grid-template-columns:1fr;gap:14px}
+  .porta{min-height:400px}
+  .result-grid{grid-template-columns:1fr;gap:14px}
+  .topo .agendar+.hamb{margin-left:auto}
+  .faixa .wrap,.pagto .wrap{grid-template-columns:1fr;gap:20px;padding:40px 0}
+  .abre{min-height:88svh}
+  .abre .img{width:100%;bottom:26%;-webkit-mask-image:linear-gradient(0deg,transparent,#000 50%);mask-image:linear-gradient(0deg,transparent,#000 50%)}
+  .abre .wrap{padding:0 0 40px}
+  .chave{display:flex}.chave a{flex:1;text-align:center;padding:11px 8px;letter-spacing:.14em}
+  .card .semfoto{font-size:10px;letter-spacing:.1em}.card .semfoto img{height:60px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{transform:none}}
 </style>
 </head>
@@ -437,13 +502,15 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
   <div class="wrap">
     <a href="#capa" class="marca" aria-label="Jayane Carla — início"><span class="mono"><img class="m-b" src="assets/logo/monograma-branco.png" alt=""><img class="m-d" src="assets/logo/monograma-dourado.png" alt=""></span><b>JAYANE CARLA</b></a>
     <ul class="menu" id="menu">
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#perfuracoes">Perfurações</a></li>
-      <li><a href="#inspiracoes">Inspirações</a></li>
-      <li><a href="#combos">Combos</a></li>
-      <li><a href="#laser">Laserterapia</a></li>
-      <li><a href="#granuloma">Granuloma</a></li>
-      <li><a href="#pagamento">Pagamento</a></li>
+      <li data-area="inicio"><a href="#servicos">Serviços</a></li>
+      <li data-area="inicio"><a href="#sobre">Sobre</a></li>
+      <li data-area="perfuracao"><a href="#perfuracoes">Perfurações</a></li>
+      <li data-area="perfuracao"><a href="#inspiracoes">Inspirações</a></li>
+      <li data-area="perfuracao"><a href="#combos">Combos</a></li>
+      <li data-area="perfuracao"><a href="#granuloma">Granuloma</a></li>
+      <li data-area="estetica"><a href="#procedimentos">Procedimentos</a></li>
+      <li data-area="perfuracao"><a class="troca" href="#estetica">Estética</a></li>
+      <li data-area="estetica"><a class="troca" href="#perfuracao">Perfuração</a></li>
     </ul>
     <a href="#agendar" class="btn btn-ouro agendar">Agendar</a>
     <button class="hamb" id="hamb" aria-label="Abrir menu"><span></span></button>
@@ -454,7 +521,7 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
 <ul class="pontos claro" id="pontos"></ul>
 
 <!-- CAPA -->
-<section class="capa" id="capa" data-nome="Início" data-escuro>
+<section class="capa" id="capa" data-area="inicio" data-nome="Início" data-escuro>
   <div class="capa-fundo"></div>
   <div class="capa-foto" role="img" aria-label="Jayane Carla segurando uma seringa, sorrindo"></div>
   <div class="capa-nome">Jayane</div>
@@ -465,7 +532,7 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
         <div class="sep"></div>
         <em>Catálogo de serviços</em>
         <span class="ano">2027</span>
-        <div class="acoes"><a href="#perfuracoes" class="btn btn-vidro">Explorar <span class="seta">→</span></a></div>
+        <div class="acoes"><a href="#servicos" class="btn btn-vidro">Explorar <span class="seta">→</span></a></div>
       </div>
     </div>
   </div>
@@ -478,15 +545,31 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
   </div>
 </section>
 
+<!-- ESCOLHA DO SERVIÇO -->
+<section class="serv secao" id="servicos" data-area="inicio" data-nome="Serviços">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Serviços</span>
+        <h2 class="titulo rv d1">O que você procura?</h2>
+      </div>
+    </div>
+    <div class="escolha">
+      <a class="porta rv" href="#perfuracao"><div class="img img-perf"></div><div class="corpo"><h3>Perfuração humanizada</h3><p>Piercings, combos, laserterapia e tratamento de granuloma.</p><span class="btn btn-vidro">Ver perfurações <span class="seta">→</span></span></div></a>
+      <a class="porta rv d1" href="#estetica"><div class="img img-est"></div><div class="corpo"><h3>Estética avançada</h3><p>Harmonização glútea e orofacial, lábios, lóbulo e sobrancelhas.</p><span class="btn btn-vidro">Ver estética <span class="seta">→</span></span></div></a>
+    </div>
+  </div>
+</section>
+
 <!-- SOBRE -->
-<section class="sobre secao" id="sobre" data-nome="Sobre">
+<section class="sobre secao" id="sobre" data-area="inicio" data-nome="Sobre">
   <div class="wrap sobre-grid">
     <div class="arco rv">
       <div class="principal"><img src="assets/fotos/jayane-2.jpg" alt="Jayane Carla em seu espaço" loading="lazy"></div>
       <div class="mini"><img src="assets/fotos/jayane-4.jpg" alt="Jayane Carla diante do espelho" loading="lazy"></div>
     </div>
     <div class="sobre-txt">
-      <span class="eyebrow rv">01 — Sobre meu atendimento</span>
+      <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Sobre meu atendimento</span>
       <h2 class="titulo rv d1">Cuidado em<br>cada detalhe</h2>
       <p class="rv d2">Sou <strong>farmacêutica</strong> e ofereço um atendimento diferenciado para perfuração de orelhas para brincos e piercings, priorizando sempre a segurança e a satisfação de cada cliente.</p>
       <p class="rv d2">Realizo todos os procedimentos em um ambiente confortável e seguro, com rigorosos cuidados de biossegurança, incluindo esterilização de materiais e joias.</p>
@@ -512,12 +595,22 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
   </div>
 </section>
 
+<section class="abre" id="perfuracao" data-area="perfuracao" data-nome="Abertura" data-escuro>
+  <div class="img img-perf"></div>
+  <div class="wrap">
+    <span class="eyebrow">Catálogo 2027</span>
+    <h2 class="titulo">Perfuração<br>humanizada</h2>
+    <p>Escolha sua perfuração, veja o que está incluso e agende pelo WhatsApp.</p>
+    <nav class="chave" aria-label="Trocar de serviço"><a href="#perfuracao" class="on" aria-current="page">Perfuração</a><a href="#estetica">Estética</a></nav>
+  </div>
+</section>
+
 <!-- PERFURAÇÕES -->
-<section class="perf secao" id="perfuracoes" data-nome="Perfurações">
+<section class="perf secao" id="perfuracoes" data-area="perfuracao" data-nome="Perfurações">
   <div class="wrap">
     <div class="cab">
       <div>
-        <span class="eyebrow rv">02 — Catálogo de piercings</span>
+        <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Catálogo de piercings</span>
         <h2 class="titulo rv d1">Perfurações</h2>
       </div>
       <p class="rv d2">Abra cada perfuração para ver o que está incluso. Use o <b>+</b> para montar sua seleção e enviar direto pelo WhatsApp.</p>
@@ -541,11 +634,11 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
 </section>
 
 <!-- INSPIRAÇÕES -->
-<section class="insp secao" id="inspiracoes" data-nome="Inspirações">
+<section class="insp secao" id="inspiracoes" data-area="perfuracao" data-nome="Inspirações">
   <div class="wrap">
     <div class="cab">
       <div>
-        <span class="eyebrow rv">03 — Composições</span>
+        <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Composições</span>
         <h2 class="titulo rv d1">Inspirações</h2>
       </div>
       <p class="rv d2">Ideias de composição para você se inspirar. Clique para ampliar.</p>
@@ -555,11 +648,11 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
 </section>
 
 <!-- COMBOS -->
-<section class="combos secao" id="combos" data-nome="Combos">
+<section class="combos secao" id="combos" data-area="perfuracao" data-nome="Combos">
   <div class="wrap">
     <div class="cab">
       <div>
-        <span class="eyebrow rv">04 — Condições especiais</span>
+        <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Condições especiais</span>
         <h2 class="titulo rv d1">Combos de perfuração</h2>
       </div>
       <p class="rv d2">Mais de uma perfuração no mesmo atendimento, com joia simples inclusa.</p>
@@ -569,32 +662,20 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
   </div>
 </section>
 
-<!-- LASER -->
-<section class="laser" id="laser" data-nome="Laserterapia" data-escuro>
-  <div class="laser-grid">
-    <div class="foto"><img src="assets/extras/laser.jpg" alt="Aplicação de laser após perfuração" loading="lazy"></div>
-    <div class="txt">
-      <span class="selo rv">Incluso na perfuração</span>
-      <h2 class="titulo rv d1">Laser<span>terapia</span></h2>
-      <p class="rv d2">A técnica de perfuração humanizada varia conforme a idade do cliente e o local a ser perfurado. O laser acelera a cicatrização, minimiza queloides e diminui a dor.</p>
-      <ul class="etapas">
-        <li class="rv d1"><i>01</i>Identificação de pontos de acupuntura</li>
-        <li class="rv d1"><i>02</i>Aplicação de anestésico local</li>
-        <li class="rv d2"><i>03</i>Limpeza antisséptica</li>
-        <li class="rv d2"><i>04</i>Localização de vasos para reduzir sangramentos</li>
-        <li class="rv d3"><i>05</i>Perfuração e inserção da joia</li>
-        <li class="rv d3"><i>06</i>Laser para cicatrização e alívio da dor</li>
-      </ul>
-    </div>
+<!-- LASER (faixa) -->
+<section class="faixa" id="laser" data-area="perfuracao">
+  <div class="wrap">
+    <div><h2>Laserterapia</h2><small>Inclusa na perfuração</small></div>
+    <p>O laser acelera a cicatrização, minimiza queloides e diminui a dor.</p>
   </div>
 </section>
 
 <!-- GRANULOMA -->
-<section class="gran secao" id="granuloma" data-nome="Granuloma">
+<section class="gran secao" id="granuloma" data-area="perfuracao" data-nome="Granuloma">
   <div class="wrap">
     <div class="cab">
       <div>
-        <span class="eyebrow rv">05 — Protocolo exclusivo</span>
+        <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Protocolo exclusivo</span>
         <h2 class="titulo rv d1">Tratamento de granuloma</h2>
       </div>
       <p class="rv d2">Um acompanhamento completo, da avaliação à finalização.</p>
@@ -617,32 +698,36 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
   </div>
 </section>
 
-<!-- PAGAMENTO -->
-<section class="pag secao" id="pagamento" data-nome="Pagamento">
+<section class="abre" id="estetica" data-area="estetica" data-nome="Abertura" data-escuro>
+  <div class="img img-est"></div>
+  <div class="wrap">
+    <span class="eyebrow">Catálogo 2027</span>
+    <h2 class="titulo">Estética<br>avançada</h2>
+    <p>Conheça os procedimentos e agende pelo WhatsApp.</p>
+    <nav class="chave" aria-label="Trocar de serviço"><a href="#perfuracao">Perfuração</a><a href="#estetica" class="on" aria-current="page">Estética</a></nav>
+  </div>
+</section>
+
+<!-- PROCEDIMENTOS DE ESTÉTICA -->
+<section class="est secao" id="procedimentos" data-area="estetica" data-nome="Procedimentos">
   <div class="wrap">
     <div class="cab">
       <div>
-        <span class="eyebrow rv">06 — Facilidades</span>
-        <h2 class="titulo rv d1">Formas de pagamento</h2>
+        <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Catálogo de estética</span>
+        <h2 class="titulo rv d1">Procedimentos</h2>
       </div>
+      <p class="rv d2">Abra cada procedimento para ver os detalhes. Use o <b>+</b> para montar sua seleção e enviar direto pelo WhatsApp.</p>
     </div>
-    <div class="pag-grid">
-      <div class="forma rv">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
-        <h4>Débito<br>ou crédito</h4>
-        <div class="bandeiras"><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Hipercard</span><span>Amex</span><span>Diners</span></div>
-      </div>
-      <div class="forma rv d1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></div>
-        <h4>Até 2x<br>sem juros</h4>
-        <p>Parcelamos em até 2x sem juros a partir de R$ 100.</p>
-      </div>
-      <div class="forma rv d2">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M8.5 12h7"/></svg></div>
-        <h4>Pix<br>ou dinheiro</h4>
-        <p>Pagamento à vista no dia do atendimento.</p>
-      </div>
-    </div>
+    <div class="grade larga" id="gradeEst"></div>
+  </div>
+</section>
+
+<!-- PAGAMENTO (faixa) -->
+<section class="pagto" id="pagamento" aria-label="Formas de pagamento">
+  <div class="wrap">
+    <div><h3>Débito ou crédito</h3><p>Visa, Mastercard, Elo, Hipercard, Amex e Diners.</p></div>
+    <div><h3>Até 2x sem juros</h3><p>Em compras a partir de R$ 100.</p></div>
+    <div><h3>Pix ou dinheiro</h3></div>
   </div>
 </section>
 
@@ -650,12 +735,12 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
 <section class="cta" id="agendar" data-nome="Agendar" data-escuro>
   <div class="bg"></div>
   <div class="wrap">
-    <span class="eyebrow rv">07 — Agendamento</span>
+    <span class="eyebrow rv"><i class="n" style="font-style:normal"></i>Agendamento</span>
     <h2 class="titulo rv d1">Faça seu agendamento</h2>
-    <p class="rv d2">Tire suas dúvidas, escolha sua joia e reserve seu horário. Atendimento com hora marcada em Olinda.</p>
+    <p class="rv d2">Tire suas dúvidas e reserve seu horário. Atendimento com hora marcada em Olinda.</p>
     <div class="acoes rv d3">
       <a class="btn btn-ouro" id="ctaZap" target="_blank" rel="noopener">Agendar pelo WhatsApp <span class="seta">→</span></a>
-      <a href="#perfuracoes" class="btn btn-vidro">Ver perfurações</a>
+      <a href="#servicos" class="btn btn-vidro">Ver serviços</a>
     </div>
   </div>
 </section>
@@ -677,13 +762,13 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
 <div class="gaveta-fundo" id="gavetaFundo"></div>
 <aside class="gaveta" aria-label="Sua seleção">
   <header>
-    <div><span class="eyebrow">Sua seleção</span><h3>Perfurações</h3></div>
+    <div><span class="eyebrow">Sua seleção</span><h3>Serviços</h3></div>
     <button class="fechar" id="fecharGaveta" aria-label="Fechar">✕</button>
   </header>
   <div class="itens" id="itens"></div>
   <footer>
     <div class="total"><span>Total estimado</span><b id="totalG">R$ 0</b></div>
-    <p>Valores avulsos. Com 2 ou mais perfurações, pergunte pelos combos.</p>
+    <p>Valores avulsos, sujeitos à confirmação. Com 2 ou mais perfurações, pergunte pelos combos.</p>
     <a class="btn btn-ouro" id="enviarZap" target="_blank" rel="noopener">Enviar pelo WhatsApp <span class="seta">→</span></a>
   </footer>
 </aside>
@@ -698,7 +783,7 @@ body.gaveta-on .gaveta-fundo{opacity:1;pointer-events:auto}
       <div class="valor" id="mValor"></div>
       <p id="mDesc"></p>
       <ul id="mExtras"></ul>
-      <div class="lembrete">Joias sujeitas à disponibilidade. Joias à parte podem ser escolhidas no atendimento.</div>
+      <div class="lembrete" id="mLembrete">Joias sujeitas à disponibilidade. Joias à parte podem ser escolhidas no atendimento.</div>
       <button class="btn btn-ouro" id="mAdd">Adicionar à seleção</button>
     </div>
     <button class="fechar" id="mFechar" aria-label="Fechar">✕</button>
@@ -743,6 +828,18 @@ const P = [
   {id:'mamilo',nome:'Mamilo',cat:'corpo',preco:200,un:'um lado',desc:'Incluso joia simples em titânio (modelo a consultar).',extras:[['Ambos os lados',300]],sensivel:true},
   {id:'dermal',nome:'Dermal',cat:'corpo',preco:300,desc:'Incluso ponto de luz em titânio (verificar disponibilidade).'},
 ];
+// ===== ESTÉTICA =====
+// preco:null mostra "Sob consulta"; img:'' mostra o monograma no lugar da foto. Com foto: img:'assets/estetica/arquivo.jpg'
+const E = [
+  {id:'harmonizacao-glutea',nome:'Harmonização glútea',preco:1999,apartir:true,desc:'Procedimento estético para a região glútea, planejado de acordo com a avaliação de cada cliente.'},
+  {id:'preenchimento-labial',nome:'Preenchimento labial',preco:null,desc:'Procedimento estético para os lábios, planejado de acordo com a avaliação de cada cliente.'},
+  {id:'hof',nome:'Harmonização orofacial',preco:null,desc:'Conjunto de procedimentos estéticos para o rosto, definido na avaliação.'},
+  {id:'lobuloplastia',nome:'Lobuloplastia química',preco:160,apartir:true,desc:'Procedimento para o lóbulo da orelha rasgado ou alargado. O valor final depende da avaliação.'},
+  {id:'remocao',nome:'Remoção de sinal e queloide',preco:160,desc:'Atendimento para sinais e queloides, com avaliação individual antes do procedimento.'},
+  {id:'sobrancelha',nome:'Design de sobrancelha',img:'assets/estetica/sobrancelha.jpg',preco:38,un:'ou R$ 48 com henna',desc:'Design de sobrancelha simples ou com aplicação de henna.'},
+].map(p => ({cat:'estetica',img:'',...p}));
+const TODOS = [...P, ...E];
+const foto = p => p.cat==='estetica' ? p.img : `assets/piercings/${p.id}.jpg`;
 // [número do arquivo insp-N.jpg, legenda] — a 2ª e a 8ª posição são as fotos altas do mosaico
 const INSP = [[1,'Furo Flat'],[2,'Conch e Lóbulo'],[3,'Hélix'],[4,'Hélix e Mid Hélix'],[5,'Conch, Lóbulo e Tragus'],[6,'Daith'],[7,'Flat e Hélix'],[10,'Flat, Conch, Tragus e Lóbulo'],[8,'Conch e Hélix'],[9,'Mid Hélix, Hélix e Conch']];
 const COMBOS = [
@@ -750,28 +847,31 @@ const COMBOS = [
   {n:'Combo 2',d:'Duas perfurações, sendo uma de R$ 220 e outra de R$ 180.',de:400,por:330,img:'assets/extras/combo-2.jpg'},
   {n:'Combo 3',d:'Três perfurações de R$ 180 cada.',de:540,por:430,img:'assets/extras/combo-3.jpg'},
 ];
-const CAT = {orelha:'Orelha',rosto:'Rosto',corpo:'Corpo'};
+const CAT = {orelha:'Orelha',rosto:'Rosto',corpo:'Corpo',estetica:'Estética'};
 const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+const valor = p => p.preco==null ? 'Sob consulta' : (p.apartir?'a partir de ':'') + brl(p.preco);
 const $ = s => document.querySelector(s);
 const zap = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
 const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>';
 
 /* ===== CARDS ===== */
 const grade = $('#grade');
-grade.innerHTML = P.map(p => `
+const cardHTML = p => `
   <article class="card rv${p.sensivel?' sensivel':''}" data-id="${p.id}" data-cat="${p.cat}">
     <div class="foto">
-      <img src="assets/piercings/${p.id}.jpg" alt="Piercing ${p.nome}" loading="lazy">
+      ${foto(p) ? `<img src="${foto(p)}" alt="${p.cat==='estetica'?'':'Piercing '}${p.nome}" loading="lazy">` : `<div class="semfoto"><img src="assets/logo/monograma-dourado.png" alt="">Foto em breve</div>`}
       ${p.sensivel?'<span class="aviso">Imagem sensível · passe o mouse</span>':''}
-      <span class="tag">${CAT[p.cat]}</span>
+      ${p.cat==='estetica'?'':`<span class="tag">${CAT[p.cat]}</span>`}
       <div class="inclui">${p.desc}<br><u>Ver detalhes</u></div>
     </div>
     <button class="add" aria-label="Adicionar ${p.nome} à seleção">${plus}</button>
     <div class="info">
       <h3>${p.nome}</h3>
-      <div class="preco"><b>${brl(p.preco)}</b>${p.un?`<small>${p.un}</small>`:''}</div>
+      <div class="preco">${p.preco==null?`<span class="def">${valor(p)}</span>`:`${p.apartir?'<small>a partir de</small>':''}<b>${brl(p.preco)}</b>`}${p.un?`<small>${p.un}</small>`:''}</div>
     </div>
-  </article>`).join('');
+  </article>`;
+grade.innerHTML = P.map(cardHTML).join('');
+$('#gradeEst').innerHTML = E.map(cardHTML).join('');
 
 /* filtros + busca */
 const filtros = $('#filtros'), pil = filtros.querySelector('.pilula');
@@ -796,18 +896,19 @@ addEventListener('resize', moverPilula); document.fonts.ready.then(moverPilula);
 
 /* ===== SELEÇÃO ===== */
 let sel = [];
-try { sel = JSON.parse(localStorage.getItem('jc-sel')||'[]').filter(id=>P.some(p=>p.id===id)); } catch(e){}
+try { sel = JSON.parse(localStorage.getItem('jc-sel')||'[]').filter(id=>TODOS.some(p=>p.id===id)); } catch(e){}
 function salvar(){ try{localStorage.setItem('jc-sel',JSON.stringify(sel));}catch(e){} }
 function alternar(id){ sel = sel.includes(id) ? sel.filter(x=>x!==id) : [...sel,id]; salvar(); render(); }
 function render(){
-  grade.querySelectorAll('.card').forEach(c=>c.classList.toggle('selecionado',sel.includes(c.dataset.id)));
-  const itens = sel.map(id=>P.find(p=>p.id===id)), total = itens.reduce((s,p)=>s+p.preco,0);
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selecionado',sel.includes(c.dataset.id)));
+  const itens = sel.map(id=>TODOS.find(p=>p.id===id)), total = itens.reduce((s,p)=>s+(p.preco||0),0);
+  const aDefinir = itens.some(p=>p.preco==null), totalTxt = !aDefinir ? brl(total) : total ? brl(total)+' + a consultar' : 'Sob consulta';
   $('#sacola').classList.toggle('on', sel.length>0);
   $('#sacolaQ').textContent = sel.length + (sel.length===1?' item':' itens');
-  $('#sacolaT').textContent = $('#totalG').textContent = brl(total);
-  $('#itens').innerHTML = itens.map(p=>`<div class="item"><img src="assets/piercings/${p.id}.jpg" alt=""><div><h5>${p.nome}</h5><small>${brl(p.preco)}${p.un?' · '+p.un:''}</small></div><button class="rm" data-id="${p.id}">Remover</button></div>`).join('') || '<p style="padding:30px 0;color:var(--tinta-2)">Nenhuma perfuração selecionada.</p>';
+  $('#sacolaT').textContent = aDefinir && total ? brl(total)+' +' : totalTxt; $('#totalG').textContent = totalTxt;
+  $('#itens').innerHTML = itens.map(p=>`<div class="item">${foto(p)?`<img src="${foto(p)}" alt="">`:`<span class="mini-mono"><img src="assets/logo/monograma-dourado.png" alt=""></span>`}<div><h5>${p.nome}</h5><small>${valor(p)}${p.un?' · '+p.un:''}</small></div><button class="rm" data-id="${p.id}">Remover</button></div>`).join('') || '<p style="padding:30px 0;color:var(--tinta-2)">Nenhum serviço selecionado.</p>';
   $('#itens').querySelectorAll('.rm').forEach(b=>b.onclick=()=>alternar(b.dataset.id));
-  const msg = 'Olá, Jayane! Vi o catálogo e gostaria de agendar:\n' + itens.map(p=>`• ${p.nome} (${brl(p.preco)})`).join('\n') + `\n\nTotal estimado: ${brl(total)}`;
+  const msg = 'Olá, Jayane! Vi o catálogo e gostaria de agendar:\n' + itens.map(p=>`• ${p.nome} (${valor(p).replace('S','s')})`).join('\n') + `\n\nTotal estimado: ${totalTxt}`;
   $('#enviarZap').href = zap(msg);
   if(modalAtual) $('#mAdd').textContent = sel.includes(modalAtual.id)?'Remover da seleção':'Adicionar à seleção';
 }
@@ -817,18 +918,19 @@ $('#ctaZap').href = zap('Olá, Jayane! Vi o catálogo e gostaria de agendar um h
 
 /* ===== MODAL ===== */
 let modalAtual = null;
-grade.addEventListener('click', e => {
+document.querySelectorAll('.grade').forEach(g => g.addEventListener('click', e => {
   const card = e.target.closest('.card'); if(!card) return;
   if(e.target.closest('.add')){ alternar(card.dataset.id); return; }
   if(card.classList.contains('sensivel') && !card.classList.contains('revelado') && matchMedia('(hover:none)').matches){ card.classList.add('revelado'); return; }
-  abrirModal(P.find(p=>p.id===card.dataset.id));
-});
+  abrirModal(TODOS.find(p=>p.id===card.dataset.id));
+}));
 function abrirModal(p){
   modalAtual = p;
-  $('#mFoto').style.backgroundImage = `url(assets/piercings/${p.id}.jpg)`;
-  $('#mCat').textContent = 'Perfuração · ' + CAT[p.cat];
+  $('#mFoto').style.background = foto(p) ? `url("${foto(p)}") center/cover` : 'var(--rose) url(assets/logo/monograma-dourado.png) center/auto 130px no-repeat';
+  $('#mLembrete').style.display = p.cat==='estetica' ? 'none' : '';
+  $('#mCat').textContent = p.cat==='estetica' ? 'Estética avançada' : 'Perfuração · ' + CAT[p.cat];
   $('#mNome').textContent = p.nome;
-  $('#mValor').innerHTML = brl(p.preco) + (p.un?`<small>${p.un}</small>`:'');
+  $('#mValor').innerHTML = (p.apartir?'<small style="margin:0 8px 0 0">a partir de</small>':'') + (p.preco==null?'Sob consulta':brl(p.preco)) + (p.un?`<small>${p.un}</small>`:'');
   $('#mDesc').textContent = p.desc;
   $('#mExtras').innerHTML = (p.extras||[]).map(([n,v])=>`<li><span>${n}</span><b>${brl(v)}</b></li>`).join('');
   render(); $('#modal').classList.add('on');
@@ -867,34 +969,51 @@ $('#comboGrid').innerHTML = COMBOS.map((c,i)=>`
 
 /* ===== ANTES & DEPOIS ===== */
 const casos = $('#casos');
-[1,2,3].forEach(n=>{
+function comparar(onde, antes, depois, alt){
   const d = document.createElement('div'); d.className='ba';
-  d.innerHTML = `<img src="assets/granuloma/caso${n}-antes.jpg" alt="Caso ${n} antes" loading="lazy"><img class="depois" src="assets/granuloma/caso${n}-depois.jpg" alt="Caso ${n} depois" loading="lazy"><span class="linha"></span><span class="rot a">Antes</span><span class="rot d">Depois</span>`;
+  d.innerHTML = `<img src="${antes}" alt="${alt}, antes" loading="lazy"><img class="depois" src="${depois}" alt="${alt}, depois" loading="lazy"><span class="linha"></span><span class="rot a">Antes</span><span class="rot d">Depois</span>`;
   const set = x => { const r=d.getBoundingClientRect(); d.style.setProperty('--pos', Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%'); };
   let arr=false;
   d.addEventListener('pointerdown',e=>{arr=true;d.setPointerCapture(e.pointerId);set(e.clientX);});
   d.addEventListener('pointermove',e=>{ if(arr||e.pointerType==='mouse') set(e.clientX); });
   d.addEventListener('pointerup',()=>arr=false);
   d.addEventListener('pointerleave',()=>{ if(!arr) d.style.setProperty('--pos','50%'); });
-  casos.appendChild(d);
-});
+  onde.appendChild(d);
+}
+[1,2,3].forEach(n=>comparar(casos, `assets/granuloma/caso${n}-antes.jpg`, `assets/granuloma/caso${n}-depois.jpg`, 'Caso '+n));
 
 /* ===== TOPO, MENU, PONTOS, REVELAR ===== */
 const topo = $('#topo');
 $('#hamb').onclick = ()=>topo.classList.toggle('aberto');
 $('#menu').addEventListener('click',()=>topo.classList.remove('aberto'));
-const secoes = [...document.querySelectorAll('section[data-nome]')];
-$('#pontos').innerHTML = secoes.map(s=>`<li><a href="#${s.id}"><span>${s.dataset.nome}</span></a></li>`).join('');
-const pontos = [...document.querySelectorAll('#pontos a')], links=[...document.querySelectorAll('.menu a')];
+let secoes = [], pontos = [], area = '';
+/* cada seção/menu com data-area só aparece na sua área; sem data-area aparece em todas */
+function mostrarArea(nova){
+  area = nova;
+  document.querySelectorAll('[data-area]').forEach(el=>el.classList.toggle('fora', el.dataset.area!==area));
+  secoes = [...document.querySelectorAll('section[data-nome]:not(.fora)')];
+  secoes.flatMap(s=>[...s.querySelectorAll('.eyebrow .n')]).forEach((n,i)=>n.textContent=String(i+1).padStart(2,'0')+' — ');
+  $('#pontos').innerHTML = secoes.map(s=>`<li><a href="#${s.id}"><span>${s.dataset.nome}</span></a></li>`).join('');
+  pontos = [...document.querySelectorAll('#pontos a')];
+  moverPilula();
+}
+function irPara(){
+  const alvo = document.getElementById(location.hash.slice(1)) || $('#capa');
+  const nova = alvo.dataset.area || area || 'inicio';
+  if(nova===area) return;
+  mostrarArea(nova);
+  alvo.scrollIntoView({behavior:'instant'}); aoRolar();
+}
+const links=[...document.querySelectorAll('.menu a')];
 function aoRolar(){
-  topo.classList.toggle('solido', scrollY > innerHeight*.6);
+  topo.classList.toggle('solido', scrollY > Math.min(innerHeight*.6, secoes[0].offsetHeight-90));
   let atual = secoes[0];
   secoes.forEach(s=>{ if(s.getBoundingClientRect().top < innerHeight*.45) atual = s; });
   pontos.forEach(a=>a.classList.toggle('ativo', a.hash==='#'+atual.id));
   links.forEach(a=>a.classList.toggle('ativo', a.hash==='#'+atual.id));
   $('#pontos').classList.toggle('claro', atual.hasAttribute('data-escuro'));
 }
-addEventListener('scroll', aoRolar, {passive:true}); aoRolar();
+addEventListener('scroll', aoRolar, {passive:true}); irPara(); addEventListener('hashchange', irPara);
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12, rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
